@@ -11,6 +11,10 @@
     const totalRemainingEl = document.getElementById("totalRemaining");
     const remainingLabelEl = document.getElementById("remainingLabel");
     const progressFillEl = document.getElementById("progressFill");
+    const historyBodyEl = document.getElementById("historyBody");
+    const historyEmptyEl = document.getElementById("historyEmpty");
+
+    let historyPeriod = "day";
 
     function loadDays() {
         try {
@@ -82,6 +86,94 @@
         return div.innerHTML;
     }
 
+    function computeDaySummaries(days) {
+        return Object.keys(days).map((dateKey) => {
+            let total = 0;
+            let entries = 0;
+            MEALS.forEach((meal) => {
+                (days[dateKey][meal] || []).forEach((item) => {
+                    total += item.calories;
+                    entries += 1;
+                });
+            });
+            return { dateKey, total, entries };
+        });
+    }
+
+    function formatDayLabel(dateKey) {
+        const [y, m, d] = dateKey.split("-").map(Number);
+        return new Date(y, m - 1, d).toLocaleDateString(undefined, {
+            year: "numeric",
+            month: "short",
+            day: "numeric",
+        });
+    }
+
+    function formatMonthLabel(monthKey) {
+        const [y, m] = monthKey.split("-").map(Number);
+        return new Date(y, m - 1, 1).toLocaleDateString(undefined, {
+            year: "numeric",
+            month: "long",
+        });
+    }
+
+    function groupSummaries(daySummaries, period) {
+        if (period === "day") {
+            return daySummaries
+                .map((s) => ({
+                    key: s.dateKey,
+                    label: formatDayLabel(s.dateKey),
+                    total: s.total,
+                    entries: s.entries,
+                    days: 1,
+                }))
+                .sort((a, b) => (a.key < b.key ? 1 : -1));
+        }
+
+        const groups = {};
+        daySummaries.forEach((s) => {
+            const key = period === "month" ? s.dateKey.slice(0, 7) : s.dateKey.slice(0, 4);
+            if (!groups[key]) {
+                groups[key] = { key, total: 0, entries: 0, days: 0 };
+            }
+            groups[key].total += s.total;
+            groups[key].entries += s.entries;
+            groups[key].days += 1;
+        });
+
+        return Object.values(groups)
+            .map((g) => ({
+                ...g,
+                label: period === "month" ? formatMonthLabel(g.key) : g.key,
+            }))
+            .sort((a, b) => (a.key < b.key ? 1 : -1));
+    }
+
+    function renderHistory() {
+        const days = loadDays();
+        const rows = groupSummaries(computeDaySummaries(days), historyPeriod);
+
+        historyBodyEl.innerHTML = "";
+
+        if (rows.length === 0) {
+            historyEmptyEl.hidden = false;
+            return;
+        }
+        historyEmptyEl.hidden = true;
+
+        rows.forEach((row) => {
+            const avg = row.days > 0 ? Math.round(row.total / row.days) : 0;
+            const tr = document.createElement("tr");
+            tr.innerHTML = `
+                <td>${escapeHtml(row.label)}</td>
+                <td>${row.total}</td>
+                <td>${avg}</td>
+                <td>${row.entries}</td>
+            `;
+            historyBodyEl.appendChild(tr);
+        });
+    }
+
     function render() {
         const days = loadDays();
         const dateKey = dateInput.value || todayString();
@@ -105,6 +197,8 @@
         const percent = goal > 0 ? Math.min((dayTotal / goal) * 100, 100) : 0;
         progressFillEl.style.width = `${percent}%`;
         progressFillEl.classList.toggle("over-goal", remaining < 0);
+
+        renderHistory();
     }
 
     function addFoodItem(meal, item) {
@@ -149,6 +243,15 @@
             const button = event.target.closest(".remove-food");
             if (!button) return;
             removeFoodItem(button.dataset.meal, parseInt(button.dataset.index, 10));
+        });
+    });
+
+    document.querySelectorAll(".history-tab").forEach((tab) => {
+        tab.addEventListener("click", () => {
+            document.querySelectorAll(".history-tab").forEach((t) => t.classList.remove("active"));
+            tab.classList.add("active");
+            historyPeriod = tab.dataset.period;
+            renderHistory();
         });
     });
 

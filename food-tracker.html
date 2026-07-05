@@ -125,6 +125,27 @@
             </form>
             <ul class="food-list" data-meal="dinner"></ul>
         </section>
+
+        <section class="history">
+            <h2>Totals Over Time</h2>
+            <div class="history-tabs">
+                <button type="button" class="history-tab active" data-period="day">Day</button>
+                <button type="button" class="history-tab" data-period="month">Month</button>
+                <button type="button" class="history-tab" data-period="year">Year</button>
+            </div>
+            <table class="history-table">
+                <thead>
+                    <tr>
+                        <th>Period</th>
+                        <th>Total (kcal)</th>
+                        <th>Avg/day (kcal)</th>
+                        <th>Entries</th>
+                    </tr>
+                </thead>
+                <tbody id="historyBody"></tbody>
+            </table>
+            <p class="history-empty" id="historyEmpty" hidden>No entries logged yet.</p>
+        </section>
     </main>
 
     <script src="js/food-tracker.js"></script>

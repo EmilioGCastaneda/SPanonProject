@@ -194,3 +194,64 @@ header nav a:hover {
 .remove-food:hover {
     color: #e53935;
 }
+
+.history {
+    margin-bottom: 2rem;
+    padding: 1rem;
+    background: #fff;
+    border: 1px solid #e0e0e0;
+    border-radius: 8px;
+}
+
+.history h2 {
+    margin-top: 0;
+    font-size: 1.1rem;
+}
+
+.history-tabs {
+    display: flex;
+    gap: 0.5rem;
+    margin-bottom: 1rem;
+}
+
+.history-tab {
+    padding: 0.4rem 0.9rem;
+    border: 1px solid #ccc;
+    background: #fff;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 0.9rem;
+}
+
+.history-tab:hover {
+    background: #f0f0f0;
+}
+
+.history-tab.active {
+    background: #1a73e8;
+    color: #fff;
+    border-color: #1a73e8;
+}
+
+.history-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.9rem;
+}
+
+.history-table th,
+.history-table td {
+    text-align: left;
+    padding: 0.5rem;
+    border-bottom: 1px solid #eee;
+}
+
+.history-table th {
+    color: #666;
+    font-weight: 600;
+}
+
+.history-empty {
+    color: #666;
+    font-size: 0.9rem;
+}
