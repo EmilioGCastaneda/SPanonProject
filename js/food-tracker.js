@@ -360,9 +360,9 @@
             const kcalPer100 = parseFloat(item.dataset.kcalPer100);
 
             form.querySelector(".food-name").value = item.dataset.description;
-            form.querySelector(".food-amount").value = 100;
+            form.querySelector(".food-amount").value = 0;
             form.querySelector(".food-unit").value = "g";
-            form.querySelector(".food-calories").value = Math.round(kcalPer100);
+            form.querySelector(".food-calories").value = 0;
             form.dataset.kcalPer100 = kcalPer100;
 
             resultsEl.hidden = true;
