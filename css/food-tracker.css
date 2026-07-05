@@ -1,0 +1,196 @@
+body {
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 1rem;
+    color: #1a1a1a;
+    background: #fafafa;
+}
+
+header nav {
+    display: flex;
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+}
+
+header nav a {
+    color: #1a1a1a;
+    text-decoration: none;
+    font-weight: 600;
+}
+
+header nav a:hover {
+    text-decoration: underline;
+}
+
+.tracker-controls {
+    display: flex;
+    gap: 1.5rem;
+    flex-wrap: wrap;
+    margin-bottom: 1.5rem;
+}
+
+.control {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+}
+
+.control label {
+    font-size: 0.85rem;
+    font-weight: 600;
+}
+
+.control input {
+    padding: 0.4rem 0.5rem;
+    font-size: 1rem;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+}
+
+.tracker-summary {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0.5rem;
+    padding: 1rem;
+    background: #fff;
+    border: 1px solid #e0e0e0;
+    border-radius: 8px;
+    margin-bottom: 2rem;
+}
+
+.summary-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.summary-label {
+    font-size: 0.8rem;
+    color: #666;
+}
+
+.summary-value {
+    font-size: 1.4rem;
+    font-weight: 700;
+}
+
+.progress-bar {
+    grid-column: 1 / -1;
+    height: 10px;
+    background: #eee;
+    border-radius: 6px;
+    overflow: hidden;
+    margin-top: 0.5rem;
+}
+
+.progress-fill {
+    height: 100%;
+    background: #4caf50;
+    width: 0%;
+    transition: width 0.2s ease;
+}
+
+.progress-fill.over-goal {
+    background: #e53935;
+}
+
+.meal {
+    margin-bottom: 2rem;
+    padding: 1rem;
+    background: #fff;
+    border: 1px solid #e0e0e0;
+    border-radius: 8px;
+}
+
+.meal h2 {
+    margin-top: 0;
+    font-size: 1.1rem;
+}
+
+.meal-total {
+    font-weight: 400;
+    font-size: 0.9rem;
+    color: #666;
+}
+
+.food-form {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-bottom: 1rem;
+}
+
+.food-form input,
+.food-form select {
+    padding: 0.4rem 0.5rem;
+    font-size: 0.95rem;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+}
+
+.food-form .food-name {
+    flex: 1 1 140px;
+}
+
+.food-form .food-amount {
+    width: 90px;
+}
+
+.food-form button {
+    padding: 0.4rem 0.9rem;
+    border: none;
+    background: #1a73e8;
+    color: #fff;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 0.95rem;
+}
+
+.food-form button:hover {
+    background: #1558b0;
+}
+
+.food-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.food-item {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.4rem 0;
+    border-bottom: 1px solid #eee;
+}
+
+.food-item:last-child {
+    border-bottom: none;
+}
+
+.food-item-name {
+    flex: 1;
+    font-weight: 600;
+}
+
+.food-item-amount,
+.food-item-calories {
+    font-size: 0.9rem;
+    color: #555;
+    white-space: nowrap;
+}
+
+.remove-food {
+    border: none;
+    background: none;
+    color: #999;
+    font-size: 1.2rem;
+    line-height: 1;
+    cursor: pointer;
+    padding: 0 0.25rem;
+}
+
+.remove-food:hover {
+    color: #e53935;
+}

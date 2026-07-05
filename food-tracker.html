@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Food Tracker · SilentProgress</title>
+    <meta
+        name="description"
+        content="Track daily food intake and calories against a daily goal."
+    />
+    <link rel="stylesheet" href="css/style.css" />
+    <link rel="stylesheet" href="css/food-tracker.css" />
+</head>
+<body>
+    <header>
+        <nav>
+            <a href="index.html">SilentProgress</a>
+            <a href="about.html">About</a>
+            <a href="blog.html">Blog</a>
+            <a href="food-tracker.html">Food Tracker</a>
+        </nav>
+    </header>
+
+    <main class="tracker">
+        <section class="tracker-controls">
+            <div class="control">
+                <label for="dateInput">Date</label>
+                <input type="date" id="dateInput" />
+            </div>
+            <div class="control">
+                <label for="goalInput">Daily calorie goal (kcal)</label>
+                <input type="number" id="goalInput" min="0" step="1" value="2000" />
+            </div>
+        </section>
+
+        <section class="tracker-summary">
+            <div class="summary-item">
+                <span class="summary-label">Consumed</span>
+                <span class="summary-value" id="totalConsumed">0</span>
+            </div>
+            <div class="summary-item">
+                <span class="summary-label">Goal</span>
+                <span class="summary-value" id="totalGoal">2000</span>
+            </div>
+            <div class="summary-item">
+                <span class="summary-label" id="remainingLabel">Remaining</span>
+                <span class="summary-value" id="totalRemaining">2000</span>
+            </div>
+            <div class="progress-bar">
+                <div class="progress-fill" id="progressFill"></div>
+            </div>
+        </section>
+
+        <section class="meal" data-meal="breakfast">
+            <h2>Breakfast <span class="meal-total">(<span class="meal-total-value">0</span> kcal)</span></h2>
+            <form class="food-form" data-meal="breakfast">
+                <input type="text" class="food-name" placeholder="Food name" required />
+                <input type="number" class="food-amount" placeholder="Amount" min="0" step="any" required />
+                <select class="food-unit">
+                    <optgroup label="Metric">
+                        <option value="g">g</option>
+                        <option value="kg">kg</option>
+                        <option value="ml">ml</option>
+                        <option value="l">l</option>
+                    </optgroup>
+                    <optgroup label="Standard">
+                        <option value="oz">oz</option>
+                        <option value="lb">lb</option>
+                        <option value="fl oz">fl oz</option>
+                        <option value="cup">cup</option>
+                    </optgroup>
+                </select>
+                <input type="number" class="food-calories" placeholder="Calories (kcal)" min="0" step="any" required />
+                <button type="submit">Add</button>
+            </form>
+            <ul class="food-list" data-meal="breakfast"></ul>
+        </section>
+
+        <section class="meal" data-meal="lunch">
+            <h2>Lunch <span class="meal-total">(<span class="meal-total-value">0</span> kcal)</span></h2>
+            <form class="food-form" data-meal="lunch">
+                <input type="text" class="food-name" placeholder="Food name" required />
+                <input type="number" class="food-amount" placeholder="Amount" min="0" step="any" required />
+                <select class="food-unit">
+                    <optgroup label="Metric">
+                        <option value="g">g</option>
+                        <option value="kg">kg</option>
+                        <option value="ml">ml</option>
+                        <option value="l">l</option>
+                    </optgroup>
+                    <optgroup label="Standard">
+                        <option value="oz">oz</option>
+                        <option value="lb">lb</option>
+                        <option value="fl oz">fl oz</option>
+                        <option value="cup">cup</option>
+                    </optgroup>
+                </select>
+                <input type="number" class="food-calories" placeholder="Calories (kcal)" min="0" step="any" required />
+                <button type="submit">Add</button>
+            </form>
+            <ul class="food-list" data-meal="lunch"></ul>
+        </section>
+
+        <section class="meal" data-meal="dinner">
+            <h2>Dinner / Snacks <span class="meal-total">(<span class="meal-total-value">0</span> kcal)</span></h2>
+            <form class="food-form" data-meal="dinner">
+                <input type="text" class="food-name" placeholder="Food name" required />
+                <input type="number" class="food-amount" placeholder="Amount" min="0" step="any" required />
+                <select class="food-unit">
+                    <optgroup label="Metric">
+                        <option value="g">g</option>
+                        <option value="kg">kg</option>
+                        <option value="ml">ml</option>
+                        <option value="l">l</option>
+                    </optgroup>
+                    <optgroup label="Standard">
+                        <option value="oz">oz</option>
+                        <option value="lb">lb</option>
+                        <option value="fl oz">fl oz</option>
+                        <option value="cup">cup</option>
+                    </optgroup>
+                </select>
+                <input type="number" class="food-calories" placeholder="Calories (kcal)" min="0" step="any" required />
+                <button type="submit">Add</button>
+            </form>
+            <ul class="food-list" data-meal="dinner"></ul>
+        </section>
+    </main>
+
+    <script src="js/food-tracker.js"></script>
+</body>
+</html>
