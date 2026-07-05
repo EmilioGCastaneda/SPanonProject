@@ -255,3 +255,89 @@ header nav a:hover {
     color: #666;
     font-size: 0.9rem;
 }
+
+.api-key-help {
+    font-size: 0.8rem;
+    color: #1a73e8;
+    text-decoration: none;
+}
+
+.api-key-help:hover {
+    text-decoration: underline;
+}
+
+.food-search {
+    position: relative;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-bottom: 0.75rem;
+}
+
+.food-search-input {
+    flex: 1 1 220px;
+    padding: 0.4rem 0.5rem;
+    font-size: 0.95rem;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+}
+
+.food-search-btn {
+    padding: 0.4rem 0.9rem;
+    border: 1px solid #1a73e8;
+    background: #fff;
+    color: #1a73e8;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 0.95rem;
+}
+
+.food-search-btn:hover {
+    background: #eaf1fd;
+}
+
+.food-search-status {
+    flex-basis: 100%;
+    margin: 0;
+    font-size: 0.85rem;
+    color: #666;
+}
+
+.food-search-results {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    z-index: 10;
+    list-style: none;
+    margin: 0;
+    padding: 0.25rem 0;
+    background: #fff;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    max-height: 240px;
+    overflow-y: auto;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
+}
+
+.food-search-result {
+    display: flex;
+    justify-content: space-between;
+    gap: 0.75rem;
+    padding: 0.45rem 0.75rem;
+    cursor: pointer;
+    font-size: 0.9rem;
+}
+
+.food-search-result:hover {
+    background: #f0f5ff;
+}
+
+.food-search-result-name {
+    flex: 1;
+}
+
+.food-search-result-kcal {
+    color: #666;
+    white-space: nowrap;
+}

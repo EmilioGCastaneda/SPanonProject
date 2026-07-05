@@ -1,11 +1,15 @@
 (function () {
     const STORAGE_KEY = "foodTracker.days";
     const GOAL_KEY = "foodTracker.goal";
+    const API_KEY_STORAGE = "foodTracker.apiKey";
     const DEFAULT_GOAL = 2000;
+    const DEFAULT_API_KEY = "DEMO_KEY";
     const MEALS = ["breakfast", "lunch", "dinner"];
+    const GRAMS_PER_UNIT = { g: 1, kg: 1000, oz: 28.3495, lb: 453.592 };
 
     const dateInput = document.getElementById("dateInput");
     const goalInput = document.getElementById("goalInput");
+    const apiKeyInput = document.getElementById("apiKeyInput");
     const totalConsumedEl = document.getElementById("totalConsumed");
     const totalGoalEl = document.getElementById("totalGoal");
     const totalRemainingEl = document.getElementById("totalRemaining");
@@ -36,6 +40,18 @@
 
     function saveGoal(goal) {
         localStorage.setItem(GOAL_KEY, String(goal));
+    }
+
+    function loadApiKey() {
+        return localStorage.getItem(API_KEY_STORAGE) || DEFAULT_API_KEY;
+    }
+
+    function saveApiKey(key) {
+        if (key) {
+            localStorage.setItem(API_KEY_STORAGE, key);
+        } else {
+            localStorage.removeItem(API_KEY_STORAGE);
+        }
     }
 
     function todayString() {
@@ -84,6 +100,78 @@
         const div = document.createElement("div");
         div.textContent = str;
         return div.innerHTML;
+    }
+
+    async function fetchFoods(term, apiKey) {
+        const url = `https://api.nal.usda.gov/fdc/v1/foods/search?api_key=${encodeURIComponent(apiKey)}&query=${encodeURIComponent(term)}&pageSize=8`;
+        const response = await fetch(url);
+        if (!response.ok) {
+            throw new Error(`Request failed (${response.status})`);
+        }
+        const data = await response.json();
+        return (data.foods || [])
+            .map((food) => {
+                const energy = (food.foodNutrients || []).find(
+                    (n) => n.nutrientName === "Energy" && n.unitName === "KCAL"
+                );
+                return energy ? { description: food.description, kcalPer100: energy.value } : null;
+            })
+            .filter(Boolean);
+    }
+
+    async function performSearch(searchEl) {
+        const input = searchEl.querySelector(".food-search-input");
+        const resultsEl = searchEl.querySelector(".food-search-results");
+        const statusEl = searchEl.querySelector(".food-search-status");
+        const term = input.value.trim();
+
+        resultsEl.innerHTML = "";
+        resultsEl.hidden = true;
+
+        if (!term) return;
+
+        statusEl.hidden = false;
+        statusEl.textContent = "Searching...";
+
+        try {
+            const foods = await fetchFoods(term, loadApiKey());
+
+            if (foods.length === 0) {
+                statusEl.textContent = "No results with calorie data found.";
+                return;
+            }
+
+            statusEl.hidden = true;
+            foods.forEach((food) => {
+                const li = document.createElement("li");
+                li.className = "food-search-result";
+                li.dataset.kcalPer100 = food.kcalPer100;
+                li.dataset.description = food.description;
+                li.innerHTML = `
+                    <span class="food-search-result-name">${escapeHtml(food.description)}</span>
+                    <span class="food-search-result-kcal">${Math.round(food.kcalPer100)} kcal/100g</span>
+                `;
+                resultsEl.appendChild(li);
+            });
+            resultsEl.hidden = false;
+        } catch (err) {
+            statusEl.hidden = false;
+            statusEl.textContent = "Search failed. Check your connection or API key, then try again.";
+        }
+    }
+
+    function rescaleCalories(form) {
+        const kcalPer100 = parseFloat(form.dataset.kcalPer100);
+        if (!Number.isFinite(kcalPer100)) return;
+
+        const gramsPerUnit = GRAMS_PER_UNIT[form.querySelector(".food-unit").value];
+        if (!gramsPerUnit) return;
+
+        const amount = parseFloat(form.querySelector(".food-amount").value);
+        if (!Number.isFinite(amount)) return;
+
+        const grams = amount * gramsPerUnit;
+        form.querySelector(".food-calories").value = Math.round((kcalPer100 * grams) / 100);
     }
 
     function computeDaySummaries(days) {
@@ -234,8 +322,12 @@
 
             addFoodItem(meal, { name, amount, unit, calories });
             form.reset();
+            delete form.dataset.kcalPer100;
             form.querySelector(".food-name").focus();
         });
+
+        form.querySelector(".food-amount").addEventListener("input", () => rescaleCalories(form));
+        form.querySelector(".food-unit").addEventListener("change", () => rescaleCalories(form));
     });
 
     document.querySelectorAll(".food-list").forEach((list) => {
@@ -244,6 +336,53 @@
             if (!button) return;
             removeFoodItem(button.dataset.meal, parseInt(button.dataset.index, 10));
         });
+    });
+
+    document.querySelectorAll(".food-search").forEach((searchEl) => {
+        const meal = searchEl.dataset.meal;
+        const input = searchEl.querySelector(".food-search-input");
+        const button = searchEl.querySelector(".food-search-btn");
+        const resultsEl = searchEl.querySelector(".food-search-results");
+
+        button.addEventListener("click", () => performSearch(searchEl));
+        input.addEventListener("keydown", (event) => {
+            if (event.key === "Enter") {
+                event.preventDefault();
+                performSearch(searchEl);
+            }
+        });
+
+        resultsEl.addEventListener("click", (event) => {
+            const item = event.target.closest(".food-search-result");
+            if (!item) return;
+
+            const form = document.querySelector(`.food-form[data-meal="${meal}"]`);
+            const kcalPer100 = parseFloat(item.dataset.kcalPer100);
+
+            form.querySelector(".food-name").value = item.dataset.description;
+            form.querySelector(".food-amount").value = 100;
+            form.querySelector(".food-unit").value = "g";
+            form.querySelector(".food-calories").value = Math.round(kcalPer100);
+            form.dataset.kcalPer100 = kcalPer100;
+
+            resultsEl.hidden = true;
+            resultsEl.innerHTML = "";
+            input.value = "";
+            form.querySelector(".food-amount").focus();
+        });
+    });
+
+    document.addEventListener("click", (event) => {
+        document.querySelectorAll(".food-search-results").forEach((el) => {
+            if (!el.hidden && !el.closest(".food-search").contains(event.target)) {
+                el.hidden = true;
+            }
+        });
+    });
+
+    apiKeyInput.value = localStorage.getItem(API_KEY_STORAGE) || "";
+    apiKeyInput.addEventListener("change", () => {
+        saveApiKey(apiKeyInput.value.trim());
     });
 
     document.querySelectorAll(".history-tab").forEach((tab) => {

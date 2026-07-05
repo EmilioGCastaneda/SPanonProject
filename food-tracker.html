@@ -31,6 +31,11 @@
                 <label for="goalInput">Daily calorie goal (kcal)</label>
                 <input type="number" id="goalInput" min="0" step="1" value="2000" />
             </div>
+            <div class="control">
+                <label for="apiKeyInput">USDA FoodData Central API key (optional)</label>
+                <input type="text" id="apiKeyInput" placeholder="DEMO_KEY (default, rate-limited)" />
+                <a class="api-key-help" href="https://fdc.nal.usda.gov/api-key-signup.html" target="_blank" rel="noopener">Get a free key</a>
+            </div>
         </section>
 
         <section class="tracker-summary">
@@ -53,6 +58,12 @@
 
         <section class="meal" data-meal="breakfast">
             <h2>Breakfast <span class="meal-total">(<span class="meal-total-value">0</span> kcal)</span></h2>
+            <div class="food-search" data-meal="breakfast">
+                <input type="text" class="food-search-input" placeholder="Search food database (e.g. banana)" />
+                <button type="button" class="food-search-btn">Search</button>
+                <p class="food-search-status" hidden></p>
+                <ul class="food-search-results" hidden></ul>
+            </div>
             <form class="food-form" data-meal="breakfast">
                 <input type="text" class="food-name" placeholder="Food name" required />
                 <input type="number" class="food-amount" placeholder="Amount" min="0" step="any" required />
@@ -78,6 +89,12 @@
 
         <section class="meal" data-meal="lunch">
             <h2>Lunch <span class="meal-total">(<span class="meal-total-value">0</span> kcal)</span></h2>
+            <div class="food-search" data-meal="lunch">
+                <input type="text" class="food-search-input" placeholder="Search food database (e.g. banana)" />
+                <button type="button" class="food-search-btn">Search</button>
+                <p class="food-search-status" hidden></p>
+                <ul class="food-search-results" hidden></ul>
+            </div>
             <form class="food-form" data-meal="lunch">
                 <input type="text" class="food-name" placeholder="Food name" required />
                 <input type="number" class="food-amount" placeholder="Amount" min="0" step="any" required />
@@ -103,6 +120,12 @@
 
         <section class="meal" data-meal="dinner">
             <h2>Dinner / Snacks <span class="meal-total">(<span class="meal-total-value">0</span> kcal)</span></h2>
+            <div class="food-search" data-meal="dinner">
+                <input type="text" class="food-search-input" placeholder="Search food database (e.g. banana)" />
+                <button type="button" class="food-search-btn">Search</button>
+                <p class="food-search-status" hidden></p>
+                <ul class="food-search-results" hidden></ul>
+            </div>
             <form class="food-form" data-meal="dinner">
                 <input type="text" class="food-name" placeholder="Food name" required />
                 <input type="number" class="food-amount" placeholder="Amount" min="0" step="any" required />
